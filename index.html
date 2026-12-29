@@ -1046,15 +1046,15 @@
     <section id="screen-5" class="screen has-map-btn">
         <div class="glass-card">
             <span class="badge">Fase 1 · Coordenadas</span>
-            <h2 class="card-title">Misión de Abastecimiento</h2>
+            <h2 class="card-title">Abastecimiento Inicial</h2>
             <div class="clue-box">
                 <span class="clue-label">Pista de ubicación</span>
                 <p class="clue-text">
-                    "Dirígete a la zona cero para recargar fuerzas. Pista: es un lugar donde el oro líquido es negro y espumoso."
+                    "Según las coordenadas que nos manda el agente Lolillo, la agente Lolilla nos debe dejar el material y pista en cerca de las siguientes coordenadas. Desplazaros como podáis a la zona cero  y desde ahí encontrar el sitio de encuentro."
                 </p>
             </div>
             <p class="card-text">
-                Sigue las indicaciones de Gabrielín hasta el primer destino. Cuando estéis sentados, pulsa para abrir la prueba.
+                Cuando encontreis el material y os hayais abastecido proceder.
             </p>
             <button type="button" class="btn btn-gold" onclick="goToScreen(6)">
                 Ya estamos aquí
@@ -1070,11 +1070,11 @@
             <span class="badge">Prueba 1 · Desayuno</span>
             <h2 class="card-title">Combustible de Élite</h2>
             <p class="card-text">
-                ¡Bienvenida al primer refugio! Para superar la Fase 1 y desbloquear las siguientes coordenadas, introduce el nombre del oro líquido que da energía a toda agente especial.
+                Si estás aqui significará que estais bien equipados y abastecidos. Para pasar de fase y desbloquear las siguientes coordenadas, introduce la contraseña que rima con la pista.
             </p>
             <div class="input-group">
                 <input type="text" id="input-6" class="field-input" placeholder="Escribe la contraseña..." autocomplete="off" enterkeyhint="go">
-                <p id="error-6" class="error-msg">Contraseña incorrecta. Pista: huele increíble por la mañana.</p>
+                <p id="error-6" class="error-msg">Contraseña incorrecta. Pista: X123.</p>
             </div>
             <button type="button" class="btn btn-light" onclick="checkPassword(6)">
                 Comprobar Contraseña
@@ -1109,7 +1109,7 @@
     ===================================================================== -->
     <section id="screen-8" class="screen has-map-btn">
         <div class="glass-card">
-            <span class="badge">Prueba 2 · Escape Room</span>
+            <span class="badge">Fase 2 · Primera prueba</span>
             <h2 class="card-title">Hackeo del Sistema Elfo</h2>
             <p class="card-text">
                 Tenéis 60 minutos para superar el desafío mental de los elfos. Al terminar, escribe el verbo que resume vuestro objetivo dentro de la sala para desbloquear la Fase 3.
@@ -1320,12 +1320,12 @@
 
         // 4) DEFINICIÓN DE LAS FASES DEL MAPA PROGRESIVO (Pantalla 3)
         const MAP_PHASES = [
-            { id: 0, title: 'Misión 0: Selección de día de ataque', icon: '📅', screen: 4 },
-            { id: 1, title: 'Misión 1: Abastecimiento inicial', icon: '☕', screen: 5 },
-            { id: 2, title: 'Misión 2: Infiltración', icon: '🗝️', screen: 7 },
-            { id: 3, title: 'Misión 3: Punto de Extracción', icon: '🏖️', screen: 9 },
-            { id: 4, title: 'Misión 4: Fabricación de arma', icon: '🎨', screen: 12 },
-            { id: 5, title: 'Misión 5: La Fortaleza Final', icon: '🍽️', screen: 14 }
+            { id: 0, title: 'Fase 0: Selección de día de ataque', icon: '📅', screen: 4 },
+            { id: 1, title: 'Fase 1: Abastecimiento inicial', icon: '☕', screen: 5 },
+            { id: 2, title: 'Fase 2: Infiltración', icon: '🗝️', screen: 7 },
+            { id: 3, title: 'Fase 3: Punto de Extracción', icon: '🏖️', screen: 9 },
+            { id: 4, title: 'Fase 4: Fabricación de arma', icon: '🎨', screen: 12 },
+            { id: 5, title: 'Fase 5: La Fortaleza Final', icon: '🍽️', screen: 14 }
         ];
 
         /* =====================================================================
