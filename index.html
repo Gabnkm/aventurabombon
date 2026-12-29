@@ -2199,7 +2199,19 @@
 	  actualizar();
 	  intervaloCuentaAtras = setInterval(actualizar, 1000);
 	}	
-	
+
+	// Atajo de teclado: pulsar "s" en la pantalla 1 salta directo a la portada
+        document.addEventListener('keydown', (e) => {
+            if (currentScreen !== 1 || terminalBusy) return;
+            // Evita saltar si estás escribiendo una contraseña o atajo con "s" en el input
+            if (document.activeElement && document.activeElement.id === 'terminal-input') return;
+
+            if (e.key.toLowerCase() === 's') {
+                terminalBusy = true;
+                flashTransitionToScreen(2, false);
+            }
+        });
+		
     </script>
 </body>
 </html>
