@@ -833,6 +833,46 @@
 	  filter: grayscale(1);
 	}
 
+/* Mini mapa de coordenadas (Pantalla 5) */
+        .mini-map-wrap {
+            width: 100%;
+            height: 210px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            margin: 0 0 12px;
+            background: rgba(15, 23, 42, 0.85);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .mini-map-frame {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+            /* Filtro modo oscuro para que pegue con la tarjeta; bórralo si prefieres colores normales */
+            filter: invert(90%) hue-rotate(180deg) contrast(0.95);
+        }
+
+        .coords-pill {
+            display: inline-block;
+            font-family: 'Fira Code', monospace;
+            font-size: 12px;
+            color: #4ade80;
+            background: rgba(74, 222, 128, 0.1);
+            border: 1px solid rgba(74, 222, 128, 0.3);
+            padding: 6px 12px;
+            border-radius: 999px;
+            margin: 0 0 14px;
+        }
+
+        .btn-map-link {
+            display: block;
+            text-decoration: none;
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+		
     </style>
 </head>
 <body>
@@ -1043,18 +1083,43 @@
     <!-- =====================================================================
          PANTALLA 5: DIRECCIONES A PRUEBA 1 (DESAYUNO)
     ===================================================================== -->
-    <section id="screen-5" class="screen has-map-btn">
+	<section id="screen-5" class="screen has-map-btn">
         <div class="glass-card">
             <span class="badge">Fase 1 · Coordenadas</span>
-            <h2 class="card-title">Abastecimiento Inicial</h2>
+            <h2 class="card-title">Misión de Abastecimiento</h2>
             <div class="clue-box">
                 <span class="clue-label">Pista de ubicación</span>
                 <p class="clue-text">
-                    "Según las coordenadas que nos manda el agente Lolillo, la agente Lolilla nos debe dejar el material y pista en cerca de las siguientes coordenadas. Desplazaros como podáis a la zona cero  y desde ahí encontrar el sitio de encuentro."
+                    "Dirígete a la zona cero para recargar fuerzas. Pista: es un lugar donde el oro líquido es negro y espumoso."
                 </p>
             </div>
+
+            <!-- MINI MAPA (cambia 40.416775,-3.703790 por tus coordenadas reales) -->
+            <div class="mini-map-wrap">
+                <iframe
+                    class="mini-map-frame"
+                    src="https://maps.google.com/maps?q=40.362758,-3.699632&hl=es&z=15&output=embed"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen
+                    title="Mapa de despliegue de la Fase 1">
+                </iframe>
+            </div>
+
+            <!-- Coordenadas visibles -->
+            <div class="coords-pill">📍 40.362758, -3.699632</div>
+
+            <!-- Botón para abrir la ruta directamente en el móvil -->
+            <a
+                href="https://www.google.com/maps/search/?api=1&query=40.362758,-3.699632"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline btn-map-link">
+                🧭 Abrir en Google Maps
+            </a>
+
             <p class="card-text">
-                Cuando encontreis el material y os hayais abastecido proceder.
+                Sigue las indicaciones de Gabrielín hasta el primer destino. Cuando estéis sentados, pulsa para abrir la prueba.
             </p>
             <button type="button" class="btn btn-gold" onclick="goToScreen(6)">
                 Ya estamos aquí
