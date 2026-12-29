@@ -19,15 +19,15 @@
            - y: desplazamiento vertical (negativo = arriba, positivo = abajo)
         ===================================================================== */
         :root {
-            --logo-width: 280px;
+            --logo-width: 320px;
             --logo-x: 0px;
-            --logo-y: 0px;
+            --logo-y: 10px;
 
-            --gabrielin-width: 150px;
+            --gabrielin-width: 195px;
             --gabrielin-x: 0px;
             --gabrielin-y: 0px;
 
-            --borobombon-width: 150px;
+            --borobombon-width: 155px;
             --borobombon-x: 0px;
             --borobombon-y: 0px;
         }
@@ -305,14 +305,22 @@
         }
 
         .cover-characters {
-            width: 100%;
+			width: 100%;
             max-width: 520px;
             display: flex;
             flex-direction: row;
             justify-content: center;
             align-items: flex-end;
-            gap: 14px;
+            gap: 6px; /* Un poco más juntos */
             margin: 12px auto;
+            padding: 25px 10px;
+            /* Halo de luz suave detrás de vosotros */
+            background: radial-gradient(
+                ellipse at center,
+                rgba(147, 197, 253, 0.35) 0%,
+                rgba(251, 191, 36, 0.12) 45%,
+                rgba(10, 14, 26, 0) 72%
+            );
         }
 
         #img-logo {
@@ -355,7 +363,7 @@
             object-fit: contain;
             opacity: 0;
             transform: translate(var(--gabrielin-x), calc(var(--gabrielin-y) + 28px)) scale(0.75);
-            filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.5));
+            filter: brightness(1.15) drop-shadow(0 0 12px rgba(255, 255, 255, 0.55));
         }
 
         #img-gabrielin.bounce-in {
@@ -384,7 +392,7 @@
             object-fit: contain;
             opacity: 0;
             transform: translate(var(--borobombon-x), calc(var(--borobombon-y) + 28px)) scale(0.75);
-            filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.5));
+            filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.45));
         }
 
         #img-borobombon.bounce-in {
